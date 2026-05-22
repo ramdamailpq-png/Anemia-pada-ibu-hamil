@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anemia pada Ibu Hamil – Edukasi Gizi Kemenkes Poltekkes Riau</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red:    #c0392b;
+      --red2:   #96281b;
+      --cream:  #fdf6ef;
+      --warm:   #f5ede0;
+      --dark:   #1a1008;
+      --mid:    #5c3d2e;
+      --accent: #e8a87c;
+      --green:  #2d6a4f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--red);
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(150,40,27,0.8) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(26,16,8,0.6) 0%, transparent 50%);
+      color: white;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      z-index: 2;
+    }
+
+    .topbar-logo {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 22px;
+    }
+
+    .topbar-text {
+      font-size: 12px;
+      line-height: 1.4;
+      opacity: 0.85;
+      letter-spacing: 0.02em;
+    }
+
+    .topbar-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    .hero-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px 40px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      gap: 20px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 8vw, 72px);
+      font-weight: 900;
+      line-height: 1.08;
+      max-width: 700px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      opacity: 0.8;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .hero-hb {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 16px;
+      padding: 20px 32px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .hero-hb .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .hero-hb .label {
+      font-size: 12px;
+      opacity: 0.75;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      border-bottom: 2px solid var(--red);
+    }
+
+    nav a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 14px 18px;
+      letter-spacing: 0.04em;
+      transition: color 0.2s, background 0.2s;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      color: white;
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 4px 24px rgba(26,16,8,0.07);
+      border: 1px solid rgba(26,16,8,0.05);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--red);
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    p { font-size: 15px; line-height: 1.75; color: #3a2a1e; }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    ul li {
+      font-size: 15px;
+      color: #3a2a1e;
+      line-height: 1.6;
+      padding-left: 28px;
+      position: relative;
+    }
+
+    ul li::before {
+      content: '●';
+      position: absolute;
+      left: 0;
+      color: var(--red);
+      font-size: 10px;
+      top: 5px;
+    }
+
+    /* ── CLINICAL BOX ── */
+    .clinical-box {
+      background: var(--warm);
+      border-left: 4px solid var(--red);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--mid);
+    }
+
+    .clinical-box strong { color: var(--red2); display: block; margin-bottom: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; margin-top: 18px; border-radius: 12px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--red);
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    th:first-child { border-radius: 12px 0 0 0; }
+    th:last-child  { border-radius: 0 12px 0 0; }
+
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid #f0e8de;
+      color: #3a2a1e;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #fdf6ef; }
+
+    /* ── GIZI GRID ── */
+    .gizi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .gizi-item {
+      background: var(--warm);
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid rgba(192,57,43,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .gizi-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(192,57,43,0.12);
+    }
+
+    .gizi-item .emoji { font-size: 28px; margin-bottom: 10px; }
+    .gizi-item .gizi-name { font-weight: 600; font-size: 14px; color: var(--red2); margin-bottom: 6px; }
+    .gizi-item .gizi-desc { font-size: 13px; color: var(--mid); line-height: 1.5; }
+
+    /* ── ALERT BOX ── */
+    .alert {
+      background: #fff3f3;
+      border: 2px solid var(--red);
+      border-radius: 16px;
+      padding: 24px 28px;
+    }
+
+    .alert h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--red);
+      font-size: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ── CTA ── */
+    .cta-box {
+      background: var(--dark);
+      border-radius: 20px;
+      padding: 40px 36px;
+      color: white;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cta-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--accent);
+    }
+
+    .cta-box p { color: rgba(255,255,255,0.7); font-size: 14px; max-width: 400px; }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 4px;
+    }
+
+    .cta-btn:hover { background: var(--red2); transform: scale(1.03); }
+
+    .hotline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 14px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--red2);
+      color: white;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    footer h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: var(--accent);
+    }
+
+    footer p { font-size: 13px; opacity: 0.8; line-height: 1.8; }
+    footer .divider { margin: 20px auto; width: 60px; height: 1px; background: rgba(255,255,255,0.2); }
+
+    footer .ref-list {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    footer .ref-list li {
+      font-size: 12px;
+      opacity: 0.7;
+      padding-left: 0;
+      margin-bottom: 6px;
+      list-style: decimal;
+      list-style-position: inside;
+    }
+
+    footer .ref-list li::before { display: none; }
+
+    @media (max-width: 540px) {
+      .hero h1 { font-size: 36px; }
+      .topbar { padding: 16px; }
+      .card { padding: 24px 20px; }
+      nav a { font-size: 11px; padding: 12px 12px; }
+      .gizi-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="topbar">
+    <div class="topbar-logo">🏥</div>
+    <div class="topbar-text">
+      <strong>Kemenkes Poltekkes Riau</strong>
+      Program Studi DIII Kebidanan
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-badge">Media Edukasi Kesehatan Ibu Hamil</span>
+    <h1>Anemia pada <em>Ibu Hamil</em></h1>
+    <p class="hero-sub">Kenali tanda-tandanya. Pahami penyebabnya. Cegah sebelum terlambat.</p>
+    <div class="hero-hb">
+      <span class="num">&lt; 11</span>
+      <span class="label">g/dL — Ambang batas anemia ibu hamil (WHO/Kemenkes)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#pengertian">Pengertian</a>
+  <a href="#penyebab">Penyebab</a>
+  <a href="#gejala">Gejala</a>
+  <a href="#gizi">Gizi</a>
+  <a href="#pencegahan">Pencegahan</a>
+  <a href="#darurat">Waspada</a>
+</nav>
+
+<div class="container">
+
+  <!-- PENGERTIAN -->
+  <div class="card" id="pengertian">
+    <div class="card-header">
+      <div class="card-icon">🩸</div>
+      <h2>Apa itu Anemia pada Ibu Hamil?</h2>
+    </div>
+    <p>Anemia pada ibu hamil adalah kondisi di mana kadar hemoglobin (Hb) dalam darah turun di bawah normal, sehingga kemampuan darah mengangkut oksigen ke tubuh ibu dan janin berkurang secara signifikan.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Trimester</th>
+            <th>Batas Normal Hb</th>
+            <th>Kategori Anemia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Trimester 1</td><td>≥ 11 g/dL</td><td>&lt; 11 g/dL</td></tr>
+          <tr><td>Trimester 2</td><td>≥ 10,5 g/dL</td><td>&lt; 10,5 g/dL</td></tr>
+          <tr><td>Trimester 3</td><td>≥ 11 g/dL</td><td>&lt; 11 g/dL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="clinical-box">
+      <strong>Data Kemenkes RI</strong>
+      Prevalensi anemia pada ibu hamil di Indonesia mencapai 48,9% (Riskesdas 2018), menjadikannya salah satu masalah gizi terbesar yang berkontribusi pada kematian ibu dan bayi.
+    </div>
+  </div>
+
+  <!-- PENYEBAB -->
+  <div class="card" id="penyebab">
+    <div class="card-header">
+      <div class="card-icon">🔍</div>
+      <h2>Penyebab Utama Anemia</h2>
+    </div>
+    <ul>
+      <li><strong>Defisiensi zat besi</strong> — penyebab tersering (80% kasus anemia kehamilan)</li>
+      <li><strong>Defisiensi asam folat & vitamin B12</strong> — mengganggu pembentukan sel darah merah</li>
+      <li><strong>Kepatuhan TTD rendah</strong> — banyak ibu hamil tidak rutin minum tablet tambah darah</li>
+      <li><strong>Jarak kehamilan terlalu dekat</strong> — cadangan zat besi belum pulih</li>
+      <li><strong>Infeksi & penyakit kronis</strong> — malaria, cacing tambang, TBC</li>
+      <li><strong>Perdarahan</strong> — pada kasus plasenta previa atau perdarahan implantasi</li>
+    </ul>
+  </div>
+
+  <!-- GEJALA -->
+  <div class="card" id="gejala">
+    <div class="card-header">
+      <div class="card-icon">⚠️</div>
+      <h2>Gejala yang Perlu Diwaspadai</h2>
+    </div>
+    <ul>
+      <li>Mudah lelah dan lemas meski tidak banyak aktivitas</li>
+      <li>Pusing, kepala terasa berputar, terutama saat berdiri</li>
+      <li>Wajah, konjungtiva mata, dan telapak tangan tampak pucat</li>
+      <li>Sesak napas saat aktivitas ringan</li>
+      <li>Jantung berdebar-debar (palpitasi)</li>
+      <li>Sulit berkonsentrasi dan mudah mengantuk</li>
+    </ul>
+
+    <div class="clinical-box">
+      <strong>Cara Cek Mandiri</strong>
+      Tarik kelopak mata bawah ke bawah — jika bagian dalam tampak pucat (bukan merah muda segar), ini bisa menjadi tanda anemia. Konfirmasi tetap harus melalui pemeriksaan Hb di puskesmas atau bidan.
+    </div>
+  </div>
+
+  <!-- GIZI -->
+  <div class="card" id="gizi">
+    <div class="card-header">
+      <div class="card-icon">🥗</div>
+      <h2>Gizi Penting untuk Cegah Anemia</h2>
+    </div>
+    <p>Penuhi kebutuhan nutrisi berikut setiap hari untuk mendukung produksi hemoglobin yang optimal:</p>
+
+    <div class="gizi-grid">
+      <div class="gizi-item">
+        <div class="emoji">🥩</div>
+        <div class="gizi-name">Zat Besi (Fe)</div>
+        <div class="gizi-desc">Hati ayam, daging merah, ikan, bayam, kacang hijau, tempe</div>
+      </div>
+      <div class="gizi-item">
+        <div class="emoji">🥦</div>
+        <div class="gizi-name">Asam Folat</div>
+        <div class="gizi-desc">Sayuran hijau, brokoli, alpukat, kacang-kacangan, jeruk</div>
+      </div>
+      <div class="gizi-item">
+        <div class="emoji">🥚</div>
+        <div class="gizi-name">Vitamin B12</div>
+        <div class="gizi-desc">Telur, susu, ikan, daging unggas, produk hewani</div>
+      </div>
+      <div class="gizi-item">
+        <div class="emoji">🍊</div>
+        <div class="gizi-name">Vitamin C</div>
+        <div class="gizi-desc">Jeruk, jambu biji, tomat — membantu penyerapan zat besi non-heme</div>
+      </div>
+      <div class="gizi-item">
+        <div class="emoji">🫘</div>
+        <div class="gizi-name">Protein</div>
+        <div class="gizi-desc">Ayam, ikan, telur, tempe, tahu — untuk sintesis hemoglobin</div>
+      </div>
+      <div class="gizi-item">
+        <div class="emoji">💊</div>
+        <div class="gizi-name">TTD (Tablet Tambah Darah)</div>
+        <div class="gizi-desc">1 tablet/hari selama kehamilan, minimal 90 tablet total</div>
+      </div>
+    </div>
+
+    <div class="clinical-box" style="margin-top:20px;">
+      <strong>Perhatian Penting</strong>
+      Hindari minum teh, kopi, atau susu bersamaan dengan tablet zat besi — dapat menghambat penyerapan hingga 60%. Minum TTD malam hari sebelum tidur untuk mengurangi efek mual.
+    </div>
+  </div>
+
+  <!-- PENCEGAHAN -->
+  <div class="card" id="pencegahan">
+    <div class="card-header">
+      <div class="card-icon">🛡️</div>
+      <h2>Pencegahan Anemia</h2>
+    </div>
+    <ul>
+      <li>Minum tablet tambah darah (TTD) <strong>setiap hari tanpa jeda</strong> selama kehamilan</li>
+      <li>Konsumsi makanan tinggi zat besi minimal 2 porsi per hari</li>
+      <li>Periksa kadar Hb di awal kehamilan, trimester 2, dan trimester 3</li>
+      <li>Hindari teh dan kopi minimal 1 jam setelah makan</li>
+      <li>Konsumsi buah kaya Vitamin C setiap hari untuk bantu penyerapan zat besi</li>
+      <li>Cukup istirahat dan hindari kelelahan berlebihan</li>
+      <li>Jaga jarak kehamilan minimal 2 tahun untuk pemulihan cadangan besi</li>
+    </ul>
+  </div>
+
+  <!-- WASPADA / DARURAT -->
+  <div class="card" id="darurat">
+    <div class="card-header">
+      <div class="card-icon">🚨</div>
+      <h2>Kapan Harus Segera ke Dokter?</h2>
+    </div>
+    <div class="alert">
+      <h3>🚨 Tanda Bahaya — Jangan Tunda!</h3>
+      <ul>
+        <li>Pingsan atau hampir pingsan</li>
+        <li>Sesak napas berat saat istirahat</li>
+        <li>Jantung berdebar sangat kencang atau tidak teratur</li>
+        <li>Perdarahan dari jalan lahir kapan pun selama kehamilan</li>
+        <li>Gerakan janin berkurang drastis</li>
+        <li>Nilai Hb hasil lab di bawah 7 g/dL (anemia berat)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <h3>Jangan Tunda Pemeriksaan</h3>
+    <p>Anemia yang tidak ditangani meningkatkan risiko berat badan lahir rendah, kelahiran prematur, dan komplikasi persalinan.</p>
+    <a href="tel:1500567" class="cta-btn">📞 Hubungi Hotline Kemenkes: 1500-567</a>
+    <div class="hotline">
+      <span>🏥</span>
+      <span>Atau kunjungi puskesmas / bidan terdekat untuk pemeriksaan Hb gratis</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <h4>Tim Penyusun</h4>
+  <p>
+    1. Dinda Yusnita &nbsp;|&nbsp; 2. Najla Wira Allifah &nbsp;|&nbsp; 3. Rahmadani Pane<br>
+    Program Studi DIII Kebidanan — Kelas 1B<br>
+    Kemenkes Poltekkes Riau © 2026
+  </p>
+
+  <div class="divider"></div>
+
+  <p style="font-size:12px; margin-bottom:10px; text-transform:uppercase; letter-spacing:0.08em; opacity:0.5;">Referensi</p>
+  <ul class="ref-list">
+    <li>WHO. (2011). <em>Haemoglobin Concentrations for the Diagnosis of Anaemia.</em> Geneva: World Health Organization.</li>
+    <li>Kemenkes RI. (2018). <em>Riset Kesehatan Dasar (Riskesdas) 2018.</em> Jakarta: Badan Litbangkes.</li>
+    <li>Kemenkes RI. (2020). <em>Pedoman Pemberian Tablet Tambah Darah pada Ibu Hamil.</em> Jakarta.</li>
+    <li>Cunningham FG, et al. (2022). <em>Williams Obstetrics</em>, 26th ed. McGraw-Hill.</li>
+  </ul>
+</footer>
+
+</body>
+</html>
